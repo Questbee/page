@@ -26,7 +26,7 @@
     --color-border:        #e2e8f0;
     --color-border-light:  #f1f5f9;
 
-    --color-hero-bg:       #0f172a;
+    --color-hero-bg:       #0a1a14; /* moss 950, matches the app sidebar */
     --color-hero-text:     #f8fafc;
 
     /* Spacing */
@@ -310,12 +310,12 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-
 /* ===== Hero Section ===== */
 .hero {
     background: var(--color-hero-bg);
+    /* Contour lines, the same texture as the dashboard sidebar */
     background-image:
-        radial-gradient(ellipse at 70% 50%, rgba(245,158,11,0.12) 0%, transparent 60%),
-        radial-gradient(ellipse at 20% 80%, rgba(251,191,36,0.07) 0%, transparent 50%),
-        linear-gradient(0deg, transparent 24%, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.02) 26%, transparent 27%),
-        linear-gradient(90deg, transparent 24%, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.02) 26%, transparent 27%);
-    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        radial-gradient(ellipse at 72% 45%, rgba(245,158,11,0.16) 0%, transparent 58%),
+        radial-gradient(ellipse at 12% 90%, rgba(47,125,85,0.30) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.2'%3E%3Cpath d='M0 80c60-30 120 30 180 0s120-50 180-10 120 20 120 20'/%3E%3Cpath d='M0 130c70-35 130 25 200-5s110-40 170-5 110 15 110 15'/%3E%3Cpath d='M0 190c50-20 110 35 170 10s130-55 190-20 120 25 120 25'/%3E%3Cpath d='M0 300c80-40 140 20 210-10s100-30 160 0 110 20 110 20'/%3E%3Cpath d='M0 360c60-25 120 30 190 5s120-45 180-15 110 20 110 20'/%3E%3Cellipse cx='370' cy='420' rx='60' ry='26'/%3E%3Cellipse cx='370' cy='420' rx='34' ry='14'/%3E%3Cellipse cx='90' cy='250' rx='46' ry='20'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%, 100% 100%, 480px 480px;
     color: var(--color-hero-text);
     min-height: 88vh;
     display: flex;
@@ -412,7 +412,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-
 /* Hero visual / Dashboard mockup */
 .hero-visual {
     flex: 1;
-    max-width: 560px;
+    max-width: 640px;
     min-width: 0;
 }
 
@@ -425,7 +425,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-
 }
 
 .mockup-chrome {
-    background: #334155;
+    background: #16261f;
     padding: var(--space-3) var(--space-4);
     display: flex;
     align-items: center;
@@ -2095,4 +2095,41 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-
     outline: 2px solid var(--color-primary);
     outline-offset: 3px;
     border-radius: var(--radius-sm);
+}
+
+
+/* ── Real screenshots (v1.1 "Field notes") ───────────────────────────── */
+.mockup-shot { display: block; width: 100%; height: auto; }
+.hero-visual { position: relative; }
+.hero-float {
+    position: absolute; left: -28px; bottom: -22px;
+    display: flex; gap: 10px; align-items: flex-start;
+    background: rgba(16, 41, 31, 0.92); color: #e7f3ec;
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 14px;
+    padding: 12px 16px; font-size: 13px; line-height: 1.4;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+}
+.hero-float strong { color: #fff; }
+.hero-float-dot {
+    width: 10px; height: 10px; margin-top: 4px; border-radius: 50%;
+    background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,0.2); flex-shrink: 0;
+}
+.see-it { padding: var(--space-24) var(--space-6); background: var(--color-bg-subtle); }
+.see-it figure { margin: 0; }
+.see-it img {
+    display: block; width: 100%; height: auto;
+    border-radius: 14px; border: 1px solid var(--color-border);
+    box-shadow: 0 2px 4px rgba(15,23,42,0.04), 0 18px 40px rgba(15,23,42,0.10);
+    background: #fff;
+}
+.see-it figcaption { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.55; }
+.see-it figcaption strong { color: var(--color-text); }
+.see-it .seeit-main { max-width: 1040px; margin: 0 auto var(--space-12); }
+.see-it .seeit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-10) var(--space-8); max-width: 1040px; margin: 0 auto; }
+.seeit-phone img { max-width: 230px; margin: 0 auto; border-radius: 22px; }
+.seeit-phone figcaption { text-align: center; }
+@media (max-width: 768px) {
+    .seeit-grid { grid-template-columns: 1fr; }
+    .hero-float { left: 8px; bottom: -18px; }
 }
