@@ -4,13 +4,14 @@
 
 ## Overview
 
-The Questbee mobile app is an offline-first data collection tool for field workers. It runs on Android and iOS, works with no internet connection, and automatically syncs collected data to your Questbee server when back online.
 
-The app is distributed as a **prebuilt binary**:
-- **Android:** APK download from the GitHub releases page
-- **iOS (preview):** Via Expo Go during development
+The Questbee app is for Android. It works with no signal and sends records to your server when it can.
 
-White-label compilation (your organization's name, logo, and colors) is available on **Professional and above**.
+[Download it from GitHub](https://github.com/Questbee/app/releases).
+
+**iPhones:** share the form as a [public link](getting-started.md#public). It works in the browser, but needs a connection to open. An iPhone app can be built [as part of a project](https://questbee.github.io/page/pricing.html).
+
+> This page describes version 2.0 of the app. With an older version, unfinished forms are not kept and a record that fails three times stops being sent.
 
 ---
 
@@ -23,14 +24,6 @@ White-label compilation (your organization's name, logo, and colors) is availabl
 3. Open the downloaded `.apk` file and tap **Install**
 4. Open **Questbee** from the app drawer
 
-### iOS (Preview / Development)
-
-1. Install the **Expo Go** app from the App Store
-2. Get the Expo development URL from your Questbee administrator
-3. Open Expo Go and scan or enter the URL
-
-> **Note:** The iOS preview via Expo Go is for testing and piloting only. A compiled standalone iOS app is available on paid plans.
-
 ---
 
 ## Pairing with Your Server
@@ -40,8 +33,8 @@ Before collecting data, the app must be connected to your organization's Questbe
 ### Step 1 — Generate a Pairing QR Code (Dashboard)
 
 1. Log into the Questbee web dashboard
-2. Go to **Settings**
-3. Under **Mobile Pairing**, click **Generate QR Code**
+2. Open **Mobile App**
+3. Click **Generate QR Code**
 4. A QR code appears — it is valid for a short time (shown on screen)
 
 > **Important:** Each QR code is single-use. If pairing fails or you need to pair again after unpairing, cancel the existing QR and generate a new one before scanning.
@@ -63,7 +56,7 @@ You are now ready to collect data. The welcome screen shows the server you are c
 
 ## Managing Connected Devices
 
-Administrators and managers can see all paired devices in the dashboard under **Settings → Connected Devices**. Each entry shows the device label, the user it is linked to, and the last sync time.
+Administrators and managers can see all paired devices in the dashboard under **Mobile App**. Each entry shows the device label, the user it is linked to, and the last sync time.
 
 To disconnect a device, click **Revoke** next to it. The device will no longer be able to sync until it is re-paired with a new QR code.
 
@@ -86,10 +79,12 @@ Forms are stored on the device. Once downloaded, they are available with no inte
 
 ### Start a Submission
 
-1. Open the **Forms** tab
-2. Tap the form you want to fill out
-3. Fill in each field — swipe or tap **Next** to advance
-4. Tap **Submit** when complete
+
+1. Open the **Forms** tab and tap a form
+2. Fill it in. If the form has several languages, choose yours at the top
+3. Tap **Submit**
+
+You can leave at any moment. The app keeps what you wrote, photos included, and offers to continue when you open the form again.
 
 ### Field Types
 
@@ -116,7 +111,8 @@ Some questions only appear based on your previous answers. The form shows only w
 
 ### Required Fields
 
-Fields marked with `*` must be answered before you can submit. If you tap Submit with missing required fields, the form scrolls to the first unanswered required field.
+
+Questions with `*` need an answer. If something is missing or outside its limits, the app says so beside the question and takes you to the first one.
 
 ---
 
@@ -150,7 +146,14 @@ Media files may take longer to upload than form data on slow connections. The ap
 
 ### Reliability
 
-Each submission is sent with a unique device-generated ID. If the connection drops mid-sync, the app retries automatically. The server ignores duplicate submissions — you will never get duplicate records even if the same submission is sent twice.
+
+- A record stays on the phone until the server confirms it, however many tries that takes
+- Each photo is confirmed on its own, so a lost connection never drops part of a record
+- Sending something twice never makes a duplicate
+- If the server does not accept a record, it shows as **Not accepted** with the reason. It is kept, and tried again
+- Photos are kept in the app's own storage, where the phone will not clear them to make space
+
+> Uninstalling the app or clearing its data deletes what has not been sent. Check that nothing is pending first.
 
 ---
 

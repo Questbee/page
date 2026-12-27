@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From records to a dataset — Questbee Docs</title>
+  <link rel="icon" href="../images/questbee-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+  <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+</head>
+<body>
+  <nav class="docs-topnav">
+    <a href="../index.html" class="docs-topnav-logo">
+      <img src="../images/questbee-icon.svg" width="24" height="24" alt="">
+      Questbee
+    </a>
+    <div class="docs-topnav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#support">Support</a>
+      <a href="https://github.com/Questbee/community" target="_blank" rel="noopener" class="github">GitHub</a>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <div class="docs-sidebar-section">Guides</div>
+      <a href="prerequisites.html" class="docs-sidebar-link">Prerequisites</a>
+      <a href="getting-started.html" class="docs-sidebar-link">Getting Started</a>
+      <a href="research-data.html" class="docs-sidebar-link active">Records to dataset</a>
+      <a href="cli-reference.html" class="docs-sidebar-link">CLI Reference</a>
+      <a href="deployment.html" class="docs-sidebar-link">Deployment</a>
+      <a href="mobile-app.html" class="docs-sidebar-link">Mobile App</a>
+      <a href="architecture.html" class="docs-sidebar-link">Architecture</a>
+      <a href="api-reference.html" class="docs-sidebar-link">API Reference</a>
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-content">
+<h1>From records to a dataset</h1>
+<p>This guide follows one form from its first records to a dataset you can cite.</p>
+<hr />
+<h2>1. Describe the study</h2>
+<p>Open <strong>Studies</strong> and fill in what you know: title, summary, methods, authors with their ORCID, ethics approval, funding and licence. It saves as you type. Everything here goes into the dataset, so writing the methods now saves you from remembering them in two years.</p>
+<h2>2. Look at records while you can still go back</h2>
+<p>Open <strong>Results</strong> on the form. <strong>To check</strong> lists records worth a second look:</p>
+<table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Far from the rest</td>
+<td>A number well outside the others: more than three times the middle spread beyond the middle half</td>
+</tr>
+<tr>
+<td>GPS</td>
+<td>The position is 0, 0, or the phone reported poor accuracy</td>
+</tr>
+<tr>
+<td>Identical</td>
+<td>Every answer matches another record</td>
+</tr>
+<tr>
+<td>Fast</td>
+<td>Filled in much faster than usual</td>
+</tr>
+<tr>
+<td>Missing file</td>
+<td>A photo or recording has not arrived from the phone</td>
+</tr>
+<tr>
+<td>Limits and rules</td>
+<td>An answer breaks a rule of the form</td>
+</tr>
+</tbody>
+</table>
+<p>These are hints. A strange value can be the most interesting one you have.</p>
+<h2>3. Correct with a trail</h2>
+<p>Click the pencil beside an answer, write the right value and say why. The value as collected is never lost: the correction, its reason, the account and the date go into <code>corrections.csv</code>.</p>
+<p>Correct what you know is wrong, such as a misread label. Don't change a value because it is inconvenient.</p>
+<h2>4. Approve</h2>
+<p>Mark each record <strong>approved</strong>, <strong>flagged</strong> or <strong>rejected</strong>. Rejected records stay in Questbee and in your own package, with their status. They are left out of the package to publish.</p>
+<h2>5. Export</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Research package</th>
+<th>Package to publish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>For</td>
+<td>You and your team</td>
+<td>Journals, repositories, other researchers</td>
+</tr>
+<tr>
+<td>Personal questions</td>
+<td>Included</td>
+<td>Left out</td>
+</tr>
+<tr>
+<td>Photos and recordings</td>
+<td>Included</td>
+<td>Left out</td>
+</tr>
+<tr>
+<td>Rejected records</td>
+<td>Included, marked</td>
+<td>Left out</td>
+</tr>
+<tr>
+<td>Positions</td>
+<td>As recorded</td>
+<td>Rounded, to about 1 km unless you change it</td>
+</tr>
+<tr>
+<td>Dates</td>
+<td>Date and time</td>
+<td>Day only</td>
+</tr>
+</tbody>
+</table>
+<p>Both are a ZIP with:</p>
+<ul>
+<li><code>data/records.csv</code>: one row per record. Repeating groups have their own table, joined by <code>record_id</code></li>
+<li><code>codebook.csv</code>: every column explained, with its question, unit, codes and limits</li>
+<li><code>datapackage.json</code>: the same, for software (<a href="https://datapackage.org/">Data Package</a>)</li>
+<li><code>corrections.csv</code>: what was changed after collection, and why</li>
+<li><code>analysis/load.R</code> and <code>analysis/load.py</code>: read the tables with types and labels ready</li>
+<li><code>README.md</code> and <code>CITATION.cff</code></li>
+</ul>
+<p>To start in R, unzip it, set the working directory to the folder and run:</p>
+<pre><code class="language-r">source(&quot;analysis/load.R&quot;)
+summary(records)
+</code></pre>
+<p>In Python:</p>
+<pre><code class="language-bash">python -i analysis/load.py
+</code></pre>
+<h2>6. Check before you publish</h2>
+<p>Questbee removes what you marked as personal. It can't tell whether a remark names someone, or whether age, job and village together point to one person. The package to publish has a file called <code>CHECK-BEFORE-PUBLISHING.md</code>. Go through it, and delete it when you are done.</p>
+<p>For threatened species or small communities, round positions more, or leave them out.</p>
+<h2>7. Get a DOI</h2>
+<p>Upload the folder to a repository such as <a href="https://zenodo.org/">Zenodo</a>, <a href="https://osf.io/">OSF</a> or <a href="https://datadryad.org/">Dryad</a>. You get a DOI. Add it to the study in Questbee so it appears on the public page and in later exports.</p>
+<hr />
+<h2>Text for a data management plan</h2>
+<p>Adapt this, and check it against what your funder asks for.</p>
+<blockquote>
+<p><strong>Collection.</strong> Data will be collected with Questbee, an open-source platform running on servers of [institution]. Forms check ranges and required answers at the time of entry. Mobile devices keep records until the server confirms them.</p>
+<p><strong>Quality.</strong> Records will be reviewed within [N] days of collection. Corrections keep the original value, the reason and the date.</p>
+<p><strong>Documentation.</strong> The dataset will include a codebook, machine-readable metadata in the Data Package format, a description of the methods and scripts to load the data in R and Python.</p>
+<p><strong>Protection.</strong> Questions with personal data are marked in the form and removed before sharing. Positions are rounded to [N] km. Access before sharing is limited to [roles].</p>
+<p><strong>Sharing.</strong> The dataset will be deposited in [repository] under [licence] by [date], and will be cited by its DOI.</p>
+<p><strong>Storage.</strong> The database and files are backed up every day to [place] and kept for [N] years.</p>
+</blockquote>
+<hr />
+<h2>See Also</h2>
+<ul>
+<li><a href="getting-started.html">Getting Started</a></li>
+<li><a href="api-reference.html">API Reference</a></li>
+</ul>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

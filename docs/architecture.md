@@ -49,7 +49,9 @@ Browser-based interface for program managers and administrators.
 - Build and publish forms with a visual form builder
 - Manage users and assign roles (Admin, Manager, Field Worker)
 - Browse, search, and review submissions with media preview
-- Export data as CSV, GeoJSON, GPX, or media ZIP
+- Check, correct and approve records, with charts and a map
+- Export research packages, CSV, GeoJSON, GPX and media
+- Serve public forms and study pages
 - Generate pairing QR codes and manage connected devices
 - Manage API keys for headless integrations
 
@@ -63,7 +65,7 @@ Offline-first data collection app for field workers.
 - Automatically syncs pending submissions and media files when back online
 - Supports GPS, photos, audio, signatures, barcodes, and more
 
-**Distribution:** prebuilt Android APK and Expo Go for iOS. White-label compilation (custom branding) is available on paid plans.
+**Distribution:** prebuilt Android APK. Versions for one project, with its own name and language, are [a paid service](https://questbee.github.io/page/pricing.html).
 
 ### Backend API (FastAPI)
 
@@ -152,6 +154,23 @@ Subsequent requests: Authorization: Bearer <device_token>
 ```
 
 No separate login step is required on the device — the QR code embeds the user identity.
+
+---
+
+## How the research parts fit
+
+Everything specific to research lives in `api/app/science/`, with no web or database code, so it can be tested alone.
+
+| Module | What it does |
+|---|---|
+| `expressions` | Reads the rules and calculations of a form. The browser has a twin, and both run the same test cases |
+| `schema` | Walks through forms and answers, and joins the versions of a form |
+| `quality` | Finds records worth checking and summarises each question |
+| `package` | Writes the research package |
+| `xlsform` | Reads and writes XLSForm |
+| `templates` | The built-in forms |
+
+Corrections are stored in `submission_edits`, with the old value, the new one, the reason and the account. Study details are in `projects.study_json`.
 
 ---
 

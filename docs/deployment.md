@@ -70,47 +70,44 @@ sudo apt install -y docker-compose-plugin
 
 ### 2. Deploy Questbee
 
+
 ```bash
-# Create application directory
-sudo mkdir -p /opt/questbee
-sudo chown $USER:$USER /opt/questbee
+sudo mkdir -p /opt/questbee && sudo chown $USER:$USER /opt/questbee
+git clone https://github.com/Questbee/community.git /opt/questbee
 cd /opt/questbee
 
-# Clone the repository
-git clone https://github.com/questbee-io/questbee.git .
-
-# Configure environment
-cd community
 cp .env.example .env
-nano .env   # edit values (see Environment Variables section below)
+nano .env   # see Environment Variables below
 
-# Start services in the background
 docker compose up -d --build
-
-# Verify all containers are running
 docker compose ps
 ```
 
+The `COMPOSE_FILE` line in `.env` adds the production settings: ports 3000 and 8000 answer only on the server itself, so everything goes through HTTPS. It needs Docker Compose 2.24.4 or newer (`docker compose version`).
+
+> Without that line, those ports are open to the internet even if `ufw` blocks them, because Docker sets its own firewall rules.
+
 ### 3. Set Up a Reverse Proxy (TLS / HTTPS)
 
-**Option A — Caddy (recommended, automatic TLS)**
+
+HTTPS is needed for public links: phone browsers only share their position on secure pages.
+
+**Option A: Caddy (gets the certificate by itself)**
 
 ```bash
 sudo apt install -y caddy
 
 sudo tee /etc/caddy/Caddyfile > /dev/null << 'EOF'
 your-domain.com {
-    reverse_proxy /api/* localhost:8000
-    reverse_proxy /* localhost:3000
+    reverse_proxy /api/* 127.0.0.1:8000
+    reverse_proxy /* 127.0.0.1:3000
 }
 EOF
 
 sudo systemctl reload caddy
 ```
 
-Caddy automatically provisions and renews a Let's Encrypt certificate.
-
-**Option B — Nginx + Certbot**
+**Option B: nginx and Certbot**
 
 ```bash
 sudo apt install -y nginx certbot python3-certbot-nginx
@@ -119,15 +116,19 @@ sudo tee /etc/nginx/sites-available/questbee > /dev/null << 'EOF'
 server {
     server_name your-domain.com;
 
+    # Photos are bigger than nginx's 1 MB default
+    client_max_body_size 50m;
+
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
     location /api/ {
-        proxy_pass http://localhost:8000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
+        proxy_pass http://127.0.0.1:8000;
     }
 
     location / {
-        proxy_pass http://localhost:3000;
-        proxy_set_header Host $host;
+        proxy_pass http://127.0.0.1:3000;
     }
 }
 EOF
@@ -135,8 +136,6 @@ EOF
 sudo ln -s /etc/nginx/sites-available/questbee /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
-
-# Obtain TLS certificate
 sudo certbot --nginx -d your-domain.com
 ```
 
@@ -169,79 +168,70 @@ Questbee runs on any Linux host that supports Docker. Cloud deployments follow t
 
 ## Environment Variables
 
-Create a `.env` file in `community/`. Never commit this file to version control.
+
+Create `.env` in `/opt/questbee`. Never share this file.
 
 ```env
-# Database
 DB_PASSWORD=a_very_strong_password
-
-# Security
 SECRET_KEY=replace_with_64_random_hex_chars   # openssl rand -hex 32
 ADMIN_EMAIL=admin@your-domain.com
-ADMIN_PASSWORD=ChangeMe123!
-
-# CORS and API URL
+ADMIN_PASSWORD=a_first_password
 ALLOWED_ORIGINS=https://your-domain.com
-NEXT_PUBLIC_API_URL=https://your-domain.com/api/v1
-
-# Optional tuning
-MAX_UPLOAD_MB=20
-SYNC_BATCH_SIZE=100
+COMPOSE_FILE=docker-compose.yml:docker-compose.prod.yml
 ```
 
 | Variable | Required | Default | Description |
 |---|:---:|---|---|
-| `DB_PASSWORD` | Yes | — | PostgreSQL password |
-| `SECRET_KEY` | Yes | — | JWT signing secret (32+ random hex chars) |
-| `ADMIN_EMAIL` | Yes | — | Auto-created admin account email |
-| `ADMIN_PASSWORD` | Yes | — | Initial admin password (forced reset on first login) |
-| `ALLOWED_ORIGINS` | Yes | — | Comma-separated CORS origins |
-| `NEXT_PUBLIC_API_URL` | Yes | — | API URL as seen from the browser |
-| `MAX_UPLOAD_MB` | No | `20` | Max media file upload size in MB |
-| `SYNC_BATCH_SIZE` | No | `100` | Max submissions per bulk sync request |
+| `DB_PASSWORD` | Yes | | Password of the database |
+| `SECRET_KEY` | Yes | | Signs the sessions |
+| `ADMIN_EMAIL` | Yes | | Email of the first account |
+| `ADMIN_PASSWORD` | Yes | | Its first password. You change it when you sign in |
+| `ALLOWED_ORIGINS` | Yes | | Address of the dashboard |
+| `COMPOSE_FILE` | On a server | | Adds the production settings to every `docker compose` and `./questbee` command |
+| `MAX_UPLOAD_MB` | No | `50` | Largest photo or file accepted. With nginx, change `client_max_body_size` too |
+| `NEXT_PUBLIC_API_URL` | No | | Only if the API has an address of its own. Build again after changing it |
 
 ---
 
 ## Backups
 
-Questbee does not manage backups on self-hosted deployments — this is the customer's responsibility.
 
-**Recommended: daily automated database backup**
+Questbee does not back itself up. This script copies the database and the photos every night and keeps 30 days.
 
 ```bash
 sudo tee /usr/local/bin/questbee-backup.sh > /dev/null << 'EOF'
 #!/bin/bash
-BACKUP_DIR="/backups/questbee"
-mkdir -p "$BACKUP_DIR"
-TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+set -euo pipefail
+cd /opt/questbee
+TO=/backups/questbee
+DAY=$(date +%Y%m%d_%H%M%S)
+mkdir -p "$TO"
 
-# Database dump
-docker exec questbee-community-db-1 \
-  pg_dump -U questbee questbee | gzip > "$BACKUP_DIR/db_$TIMESTAMP.sql.gz"
+docker compose exec -T db pg_dump -U questbee --clean --if-exists questbee | gzip > "$TO/db_$DAY.sql.gz.part"
+docker compose exec -T api tar czf - -C /data/media . > "$TO/media_$DAY.tar.gz.part"
 
-# Keep last 30 days only
-find "$BACKUP_DIR" -name "*.gz" -mtime +30 -delete
-
-echo "Backup complete: db_$TIMESTAMP.sql.gz"
+# Only complete copies get their final name
+mv "$TO/db_$DAY.sql.gz.part" "$TO/db_$DAY.sql.gz"
+mv "$TO/media_$DAY.tar.gz.part" "$TO/media_$DAY.tar.gz"
+find "$TO" -name "*.gz" -mtime +30 -delete
 EOF
 
-chmod +x /usr/local/bin/questbee-backup.sh
-
-# Schedule daily at 02:00
-(crontab -l 2>/dev/null; echo "0 2 * * * /usr/local/bin/questbee-backup.sh") | crontab -
+sudo chmod +x /usr/local/bin/questbee-backup.sh
+sudo /usr/local/bin/questbee-backup.sh   # try it once
+echo "0 2 * * * root /usr/local/bin/questbee-backup.sh" | sudo tee /etc/cron.d/questbee-backup
 ```
 
-**Restore from backup:**
+**Bring a backup back** (this replaces what is there now):
+
 ```bash
-gunzip < /backups/questbee/db_20260317_020000.sql.gz | \
-  docker exec -i questbee-community-db-1 psql -U questbee questbee
+cd /opt/questbee
+docker compose stop api web
+gunzip -c /backups/questbee/db_DATE.sql.gz | docker compose exec -T db psql -q -U questbee questbee
+docker compose start api web
+docker compose exec -T api tar xzf - -C /data/media < /backups/questbee/media_DATE.tar.gz
 ```
 
-**Media files** are stored in the `media-data` Docker volume. Back it up with:
-```bash
-docker run --rm -v questbee_media-data:/data -v /backups/questbee:/backup \
-  alpine tar czf /backup/media_$(date +%Y%m%d).tar.gz -C /data .
-```
+> A backup on the same disk is lost with the disk. Copy the folder to another place, and try to bring one back before you need it.
 
 ---
 
@@ -252,9 +242,9 @@ docker run --rm -v questbee_media-data:/data -v /backups/questbee:/backup \
 - [ ] Database password is strong and not the default
 - [ ] `.env` file is not committed to version control
 - [ ] TLS/HTTPS configured and certificate is valid
-- [ ] `ALLOWED_ORIGINS` and `NEXT_PUBLIC_API_URL` set to your actual domain
+- [ ] `ALLOWED_ORIGINS` set to your domain
 - [ ] Firewall configured — only ports 80 and 443 are exposed
-- [ ] Database port (5432) is not exposed externally
+- [ ] `docker compose ps` shows ports 3000 and 8000 only on `127.0.0.1`
 - [ ] Daily database backup is scheduled and tested
 - [ ] Media volume is included in backup schedule
 - [ ] `docker compose ps` shows all containers as `Up`

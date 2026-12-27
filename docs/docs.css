@@ -299,3 +299,8 @@ body {
   .docs-content { padding: 1.5rem 1.25rem 3rem; }
   .docs-topnav-links a:not(.github) { display: none; }
 }
+
+/* docs 2.0: long words and wide tables on phones */
+.docs-content code { overflow-wrap: anywhere; }
+.docs-content pre code { overflow-wrap: normal; }
+@media (max-width: 720px) { .docs-content table { display: block; overflow-x: auto; } }

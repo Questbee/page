@@ -28,6 +28,7 @@
       <div class="docs-sidebar-section">Guides</div>
       <a href="prerequisites.html" class="docs-sidebar-link">Prerequisites</a>
       <a href="getting-started.html" class="docs-sidebar-link">Getting Started</a>
+      <a href="research-data.html" class="docs-sidebar-link">Records to dataset</a>
       <a href="cli-reference.html" class="docs-sidebar-link active">CLI Reference</a>
       <a href="deployment.html" class="docs-sidebar-link">Deployment</a>
       <a href="mobile-app.html" class="docs-sidebar-link">Mobile App</a>
@@ -153,7 +154,7 @@ community-web-1   Up (healthy)     0.0.0.0:3000->3000/tcp</code></pre>
 
         <pre><code class="language-bash">./questbee hostname</code></pre>
 
-        <p>Prints all URLs where Questbee is reachable on the local network. Use the LAN IP (e.g. <code>192.168.x.x</code>) when entering the server URL in Settings → Mobile Pairing so the phone can reach the server over Wi-Fi.</p>
+        <p>Prints all URLs where Questbee is reachable on the local network. Use the LAN IP (e.g. <code>192.168.x.x</code>) when entering the server URL in Mobile App so the phone can reach the server over Wi-Fi.</p>
 
         <pre><code class="language-bash">Questbee is reachable at:
 
@@ -211,7 +212,7 @@ community-web-1   Up (healthy)     0.0.0.0:3000->3000/tcp</code></pre>
 docker compose logs api   # API-specific logs</code></pre>
 
         <h3>Mobile app can't connect</h3>
-        <pre><code class="language-bash">./questbee hostname   # get the correct LAN IP to enter in Settings → Mobile Pairing</code></pre>
+        <pre><code class="language-bash">./questbee hostname   # get the correct LAN IP to enter in Mobile App</code></pre>
 
         <h3>After a server reboot</h3>
         <pre><code class="language-bash">./questbee start</code></pre>

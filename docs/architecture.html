@@ -28,6 +28,7 @@
       <div class="docs-sidebar-section">Guides</div>
       <a href="prerequisites.html" class="docs-sidebar-link">Prerequisites</a>
       <a href="getting-started.html" class="docs-sidebar-link">Getting Started</a>
+      <a href="research-data.html" class="docs-sidebar-link">Records to dataset</a>
       <a href="cli-reference.html" class="docs-sidebar-link">CLI Reference</a>
       <a href="deployment.html" class="docs-sidebar-link">Deployment</a>
       <a href="mobile-app.html" class="docs-sidebar-link">Mobile App</a>
@@ -80,7 +81,9 @@
           <li>Build and publish forms with a visual form builder</li>
           <li>Manage users and assign roles (Admin, Manager, Field Worker)</li>
           <li>Browse, search, and review submissions with media preview</li>
-          <li>Export data as CSV, GeoJSON, GPX, or media ZIP</li>
+          <li>Check, correct and approve records, with charts and a map</li>
+<li>Export research packages, CSV, GeoJSON, GPX and media</li>
+<li>Serve public forms and study pages</li>
           <li>Generate pairing QR codes and manage connected devices</li>
           <li>Manage API keys for headless integrations</li>
         </ul>
@@ -94,7 +97,7 @@
           <li>Automatically syncs pending submissions and media files when back online</li>
           <li>Supports GPS, photos, audio, signatures, barcodes, and more</li>
         </ul>
-        <p><strong>Distribution:</strong> Android APK available as a <a href="https://github.com/Questbee/app/releases" target="_blank" rel="noopener">free download</a>. iOS available on paid plans. White-label compilation is available on paid plans.</p>
+        <p><strong>Distribution:</strong> prebuilt Android APK. Versions for one project, with its own name and language, are <a href="../pricing.html">a paid service</a>.</p>
 
         <h3>Backend API (FastAPI)</h3>
         <p>The central service. All three client surfaces communicate through it.</p>
@@ -175,6 +178,45 @@ Subsequent requests: Authorization: Bearer &lt;device_token&gt;</code></pre>
         <p>No separate login step is required on the device — the QR code embeds the user identity.</p>
 
         <hr>
+
+        <h2 id="research">How the research parts fit</h2>
+<p>Everything specific to research lives in <code>api/app/science/</code>, with no web or database code, so it can be tested alone.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expressions</code></td>
+<td>Reads the rules and calculations of a form. The browser has a twin, and both run the same test cases</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>Walks through forms and answers, and joins the versions of a form</td>
+</tr>
+<tr>
+<td><code>quality</code></td>
+<td>Finds records worth checking and summarises each question</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>Writes the research package</td>
+</tr>
+<tr>
+<td><code>xlsform</code></td>
+<td>Reads and writes XLSForm</td>
+</tr>
+<tr>
+<td><code>templates</code></td>
+<td>The built-in forms</td>
+</tr>
+</tbody>
+</table>
+<p>Corrections are stored in <code>submission_edits</code>, with the old value, the new one, the reason and the account. Study details are in <code>projects.study_json</code>.</p>
+<hr>
 
         <h2 id="multi-tenancy">Multi-Tenancy</h2>
         <p>A single Questbee instance serves multiple independent organizations. Each tenant has its own users, projects, forms, and submissions — isolated at the database query level by <code>tenant_id</code>.</p>

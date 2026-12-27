@@ -28,6 +28,7 @@
       <div class="docs-sidebar-section">Guides</div>
       <a href="prerequisites.html" class="docs-sidebar-link">Prerequisites</a>
       <a href="getting-started.html" class="docs-sidebar-link">Getting Started</a>
+      <a href="research-data.html" class="docs-sidebar-link">Records to dataset</a>
       <a href="cli-reference.html" class="docs-sidebar-link">CLI Reference</a>
       <a href="deployment.html" class="docs-sidebar-link">Deployment</a>
       <a href="mobile-app.html" class="docs-sidebar-link">Mobile App</a>
@@ -54,12 +55,12 @@
         <p>Access tokens expire after 15 minutes. Use <code>POST /auth/refresh</code> with the refresh token to get a new one.</p>
 
         <h3>API Keys (Headless / IoT)</h3>
-        <p>API keys are created in the dashboard under <strong>Settings → API Keys</strong>. Pass the key in every request:</p>
+        <p>API keys are created in the dashboard under <strong>API Keys</strong>. Pass the key in every request:</p>
         <pre><code>X-API-Key: &lt;your_key&gt;</code></pre>
         <blockquote><p>The key is shown only once at creation time. Store it securely.</p></blockquote>
 
         <h3>Device Token (Mobile App)</h3>
-        <p>The mobile app receives a device token during QR-code pairing. It is used as a Bearer token and managed automatically by the app.</p>
+        <p>The mobile app receives a device token during QR-code pairing. The app sends it in the <code>X-Device-Token</code> header.</p>
 
         <hr>
 
@@ -121,7 +122,6 @@
           <thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead>
           <tbody>
             <tr><td><code>project_id</code></td><td>No</td><td>Filter by project</td></tr>
-            <tr><td><code>status</code></td><td>No</td><td><code>"draft"</code> or <code>"published"</code></td></tr>
           </tbody>
         </table>
         <pre><code class="language-json">[
@@ -183,42 +183,153 @@
 
         <hr>
 
+        <h2 id="studies">Studies, templates and public links</h2>
+<p>These need a signed-in admin or manager.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code> or <code>PUT /projects/&lt;project_id&gt;/study</code></td>
+<td>Title, summary, methods, authors with ORCID, ethics, funding, licence, DOI</td>
+</tr>
+<tr>
+<td><code>PUT /projects/&lt;project_id&gt;/public-page</code></td>
+<td>Turns the study's page on or off: <code>{ "on": true }</code></td>
+</tr>
+<tr>
+<td><code>PUT /forms/&lt;form_id&gt;/public</code></td>
+<td>Opens or closes the public link: <code>{ "open": true, "consent": "...", "thanks": "..." }</code></td>
+</tr>
+<tr>
+<td><code>GET /templates</code>, <code>GET /templates/&lt;key&gt;</code></td>
+<td>The built-in templates</td>
+</tr>
+<tr>
+<td><code>POST /xlsform/import</code></td>
+<td>Reads an XLSForm (<code>file</code>) and returns <code>schema</code> and <code>report</code>. Saves nothing</td>
+</tr>
+<tr>
+<td><code>GET /forms/&lt;form_id&gt;/xlsform</code></td>
+<td>The form as XLSForm</td>
+</tr>
+</tbody>
+</table>
+<p>Anyone can use these, with no account. They never return answers.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /public/forms/&lt;token&gt;</code></td>
+<td>An open form, with its consent text</td>
+</tr>
+<tr>
+<td><code>POST /public/forms/&lt;token&gt;/submit</code></td>
+<td>Sends answers. Limited to 60 a minute from one address</td>
+</tr>
+<tr>
+<td><code>GET /public/studies/&lt;slug&gt;</code></td>
+<td>The study's page</td>
+</tr>
+</tbody>
+</table>
+<hr>
+
         <h2 id="submissions">Submissions</h2>
 
         <h3>List Submissions</h3>
-        <pre><code class="language-http">GET /submissions</code></pre>
-        <table>
-          <thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead>
-          <tbody>
-            <tr><td><code>form_id</code></td><td>No</td><td>Filter by form</td></tr>
-            <tr><td><code>start_date</code></td><td>No</td><td>ISO 8601 — inclusive lower bound on <code>collected_at</code></td></tr>
-            <tr><td><code>end_date</code></td><td>No</td><td>ISO 8601 — inclusive upper bound</td></tr>
-            <tr><td><code>skip</code></td><td>No</td><td>Pagination offset</td></tr>
-            <tr><td><code>limit</code></td><td>No</td><td>Page size (default: 50)</td></tr>
-          </tbody>
-        </table>
+<pre><code class="language-http">GET /submissions/
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>form_id</code></td>
+<td>No</td>
+<td>Filter by form</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>No</td>
+<td><code>new</code>, <code>approved</code>, <code>flagged</code> or <code>rejected</code></td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>No</td>
+<td>Starts at 1</td>
+</tr>
+<tr>
+<td><code>per_page</code></td>
+<td>No</td>
+<td>Records per page (default: 50)</td>
+</tr>
+</tbody>
+</table>
+<p>Field workers get only their own records.</p>
 
         <h3>Get Submission</h3>
         <pre><code class="language-http">GET /submissions/&lt;submission_id&gt;</code></pre>
         <p>Returns full submission data including the list of attached media files.</p>
 
         <h3>Submit (Single)</h3>
-        <pre><code class="language-http">POST /submissions</code></pre>
-        <pre><code class="language-json">{
-  "form_id": "uuid",
-  "form_version_id": "uuid",
-  "local_uuid": "device-generated-uuid",
-  "data": { "full_name": "Maria Lopez", "gps": { "latitude": -0.2295, "longitude": -78.5243 } },
-  "device_id": "uuid",
-  "collected_at": "2026-03-17T14:35:00Z"
-}</code></pre>
-        <p><code>local_uuid</code> ensures idempotency — resubmitting the same UUID is silently ignored.</p>
+<pre><code class="language-http">POST /submissions/
+</code></pre>
+<pre><code class="language-json">{
+  &quot;form_version_id&quot;: &quot;uuid&quot;,
+  &quot;local_uuid&quot;: &quot;made-by-your-device&quot;,
+  &quot;data_json&quot;: { &quot;site&quot;: &quot;R-07&quot;, &quot;position&quot;: { &quot;latitude&quot;: -0.2295, &quot;longitude&quot;: -78.5243 } },
+  &quot;started_at&quot;: &quot;2026-12-20T14:31:00Z&quot;,
+  &quot;collected_at&quot;: &quot;2026-12-20T14:35:00Z&quot;
+}
+</code></pre>
+<p>Sending the same <code>local_uuid</code> again does not make a second record.</p>
 
         <h3>Bulk Sync (Mobile)</h3>
-        <pre><code class="language-http">POST /submissions/bulk</code></pre>
-        <p>Accepts an array of submissions in one request. Each is processed independently; duplicates are skipped. Used by the mobile sync engine.</p>
+<pre><code class="language-http">POST /submissions/bulk
+</code></pre>
+<p>Sends many records at once, as <code>{ "submissions": [...] }</code>. Needs the <code>X-Device-Token</code> header of a paired phone. Each record is handled on its own, and the reply lists what was <code>accepted</code>, <code>ignored</code> (already there) and in <code>errors</code>.</p>
 
         <hr>
+
+        <h2 id="review">Review and corrections</h2>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /submissions/review</code></td>
+<td><code>{ "ids": ["..."], "status": "approved", "note": "..." }</code>. Returns the previous status of each</td>
+</tr>
+<tr>
+<td><code>PATCH /submissions/&lt;submission_id&gt;/answers</code></td>
+<td><code>{ "field_id": "ph", "value": 7.4, "reason": "Misread meter" }</code>. The old value is kept, and calculations are redone</td>
+</tr>
+<tr>
+<td><code>GET /forms/&lt;form_id&gt;/results</code></td>
+<td>A summary of each question, points for a map and records worth checking</td>
+</tr>
+</tbody>
+</table>
+<hr>
 
         <h2 id="export">Export</h2>
         <p>All export endpoints accept the following query parameters:</p>
@@ -231,7 +342,31 @@
           </tbody>
         </table>
 
-        <h3>Export CSV</h3>
+        <h3>Research package</h3>
+<pre><code class="language-http">GET /submissions/export/research</code></pre>
+<p>Tables, codebook, scripts and metadata in one ZIP. See <a href="research-data.html">From records to a dataset</a>.</p><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>share</code></td>
+<td><code>true</code> prepares it to publish: no personal questions, photos or rejected records, and rounded positions</td>
+</tr>
+<tr>
+<td><code>places</code></td>
+<td>Decimals kept in shared positions, 0 to 4 (default: 2, about 1 km)</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>false</code> leaves the photos out</td>
+</tr>
+</tbody>
+</table>
+<h3>Export CSV</h3>
         <pre><code class="language-http">GET /submissions/export/csv</code></pre>
         <p>Returns a ZIP file containing:</p>
         <ul>
@@ -267,18 +402,34 @@
         <h2 id="media">Media</h2>
 
         <h3>Upload Media File</h3>
-        <pre><code class="language-http">POST /media/upload</code></pre>
-        <p><code>Content-Type: multipart/form-data</code></p>
-        <table>
-          <thead><tr><th>Field</th><th>Description</th></tr></thead>
-          <tbody>
-            <tr><td><code>file</code></td><td>The file to upload</td></tr>
-            <tr><td><code>submission_local_uuid</code></td><td>The local UUID of the associated submission</td></tr>
-            <tr><td><code>field_id</code></td><td>The form field ID this file belongs to</td></tr>
-          </tbody>
-        </table>
-        <p><strong>Response:</strong></p>
-        <pre><code class="language-json">{ "media_file_id": "uuid", "filename": "photo.jpg", "size_bytes": 204800 }</code></pre>
+<pre><code class="language-http">POST /media/upload
+</code></pre>
+<p>Sent as <code>multipart/form-data</code> by a paired phone, with its <code>X-Device-Token</code>. To attach a file from a signed-in session, use <code>POST /media/attach</code> with the same fields.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td>The file</td>
+</tr>
+<tr>
+<td><code>submission_id</code></td>
+<td>The id the server gave to the record</td>
+</tr>
+<tr>
+<td><code>field_name</code></td>
+<td>The id of the question</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;id&quot;: &quot;uuid&quot;, &quot;storage_path&quot;: &quot;...&quot;, &quot;mime_type&quot;: &quot;image/jpeg&quot;, &quot;size_bytes&quot;: 204800 }
+</code></pre>
+<p>Sending the same file again returns the one already there.</p>
 
         <h3>Get Media File</h3>
         <pre><code class="language-http">GET /media/&lt;media_id&gt;</code></pre>
@@ -288,7 +439,7 @@
 
         <h2 id="headless-api">Headless API (IoT / Automation / AI)</h2>
         <p>The headless API is the external integration surface for automated data collection. It uses API key authentication and is intentionally scoped to <strong>read structure + submit data</strong> — form and project management is only available through the web dashboard.</p>
-        <p>All four endpoints accept the same header:</p>
+        <p>All of them accept the same header:</p>
         <pre><code>X-API-Key: &lt;your_key&gt;</code></pre>
 
         <h3>List Projects</h3>
@@ -370,14 +521,32 @@ print(response.json())  # {"status": "accepted", "id": "..."}</code></pre>
 
         <hr>
 
+        <h2 id="read-answers">Reading answers from R or Python</h2>
+<pre><code class="language-http">GET /headless/forms/&lt;form_id&gt;/records.csv
+</code></pre>
+<p>One row per record, with question ids as column names, and rejected records left out. The key needs the <code>data:read</code> scope.</p>
+<pre><code class="language-python">import io, pandas as pd, requests
+
+r = requests.get(
+    &quot;https://your-server/api/v1/headless/forms/FORM_ID/records.csv&quot;,
+    headers={&quot;X-API-Key&quot;: &quot;your_key_here&quot;},
+)
+r.raise_for_status()
+records = pd.read_csv(io.StringIO(r.text))
+</code></pre>
+<blockquote>
+<p>A key that reads answers opens all of them, personal ones included. Keep it out of scripts you share.</p>
+</blockquote>
+<hr>
+
         <h2 id="api-keys">API Keys</h2>
 
         <h3>Create API Key</h3>
-        <pre><code class="language-http">POST /api-keys</code></pre>
-        <pre><code class="language-json">{ "name": "Sensor Lab 3" }</code></pre>
-        <p><strong>Response:</strong></p>
-        <pre><code class="language-json">{ "id": "uuid", "key": "qb_...", "scopes": [], "created_at": "2026-03-22T10:00:00Z" }</code></pre>
-        <blockquote><p>The key is shown only once. Store it now.</p></blockquote>
+<pre><code class="language-http">POST /api-keys/
+</code></pre>
+<pre><code class="language-json">{ &quot;scopes&quot;: [&quot;headless:submit&quot;] }
+</code></pre>
+<p><code>headless:submit</code> lets the key send records and <code>data:read</code> lets it read them. The reply has the key itself, which is shown only once.</p>
 
         <h3>List API Keys</h3>
         <pre><code class="language-http">GET /api-keys</code></pre>

@@ -58,35 +58,43 @@ The wizard handles everything in one step:
 
 ### Create a Project
 
-Forms are organized inside Projects. A project maps to one program or initiative.
 
-1. Go to **Forms** → click **New Project**
-2. Enter a name (e.g. "2026 Household Survey")
-3. Click **Create**
+A project holds one study.
+
+1. Go to **Forms** and click **New Project**
+2. Enter a name, for example "Upper river water watch"
+3. Open **Studies** to add the title, summary, methods, authors, ethics approval and licence. You can do this later, but it goes into every dataset you export
 
 ### Create and Build a Form
 
-1. Inside the project, click **New Form**
-2. Give it a name and optional description
-3. Click **Create** — you land in the form builder
-4. Add fields from the toolbar
-5. Configure each field: label, required, hint, conditional logic
-6. Click **Publish** when the form is ready
 
-**Available field types:**
+Click **New form**. You can start in three ways:
 
-| Category | Fields |
+- **From a template**: species counts, vegetation plots, water quality, soil, households, interviews, finds, outcrops, sightings or litter
+- **From a file**: an XLSForm from KoboToolbox or ODK, or a Questbee JSON file. You see a list of anything that could not be carried over before saving
+- **From scratch**
+
+In the builder, add questions from the left and set them up on the right:
+
+- **Lowest, highest and unit** stop impossible values while the person is still there
+- **Show when** asks a question only if it applies, for example `consent = 'yes'`
+- **Personal data** marks answers that must never leave your team. They stay out of packages made to publish
+- The **Languages** tab adds translations. People choose theirs when they fill in the form
+
+Click **Try it** to fill in the form without saving anything, then **Publish**.
+
+| Kind | Questions |
 |---|---|
-| Text | Short text, Long text, Number, Email, Phone |
-| Date / Time | Date, Time, Date + Time |
-| Choice | Single choice, Multiple choice, Single choice with write-in |
-| Location | GPS point (geopoint), GPS trace (geotrace) |
-| Media | Photo, Audio recording, Signature, File attachment |
-| Scan | Barcode / QR code |
-| Logic | Calculated value, Hidden field |
-| Layout | Note, Divider, Field group, Repeating group |
+| Text and numbers | Text, long text, number, email, phone |
+| Date and time | Date, time, date and time, timestamp |
+| Choices | One, several, one with "other" |
+| Places | GPS point, GPS trace, route |
+| Media | Photo, audio, signature, file |
+| Scanning | Barcode or QR code |
+| Worked out | Calculated, hidden |
+| Layout | Note, divider, group, repeating group |
 
-> **Versioning:** Once published, a form version is locked. Any edit creates a new draft version. Existing submissions always reference the version they were collected against.
+> Each published version is kept. Editing a published form starts a new draft, and exports put every version together.
 
 ---
 
@@ -96,8 +104,8 @@ The mobile app connects to your server via a QR code generated in the dashboard.
 
 ### Generate a Pairing Code
 
-1. In the dashboard go to **Settings**
-2. Under **Mobile Pairing**, click **Generate QR Code**
+1. In the dashboard open **Mobile App**
+2. Click **Generate QR Code**
 
 ### Connect the App
 
@@ -109,7 +117,7 @@ The app connects, stores your credentials securely, and downloads your assigned 
 
 ### Manage Connected Devices
 
-Go to **Settings → Connected Devices** to see all paired devices. You can revoke access for any device from there.
+Open **Mobile App** to see all paired devices. You can revoke access for any device from there.
 
 ---
 
@@ -122,48 +130,67 @@ Go to **Settings → Connected Devices** to see all paired devices. You can revo
 3. Tap **Submit** — data is saved locally if offline
 4. When the device reconnects, pending submissions are uploaded automatically
 
-### Via Web (Online Only)
+### In the browser
 
-Web submission from the dashboard is available for managers testing forms or entering data manually.
+
+Open **Forms** and click **Fill in**. It has every question type, so a computer is enough to copy paper forms.
 
 ---
 
-## Viewing Submissions
+## Inviting the public
 
-1. Go to **Submissions** in the sidebar
-2. Filter by form using the dropdown
-3. Click any row to see full submission details, including media files
+Anyone can answer from a link or a QR code, with no app and no account.
+
+1. Publish the form
+2. In **Studies**, open the study and click **Public link** beside the form
+3. Write the consent text. People must agree before they see the questions
+4. Open the link, and share it or print the QR code
+
+To reach people outside your network, the server needs a web address with HTTPS. Phone browsers only share their position on secure pages. See the [deployment guide](deployment.md).
+
+The study can also have its own **public page**, with its summary, authors, number of records and open forms. It never shows the answers.
+
+---
+
+## Checking what came in
+
+
+- **Submissions** lists every record. Filter by form or status, and click one to read it, correct it or approve it
+- **Results**, on each form, shows a chart per question, a map, and the records worth checking
+
+The guide [From records to a dataset](research-data.md) goes through it step by step.
 
 ---
 
 ## Exporting Data
 
-Click **Export** on the Submissions page to download your data. The export modal lets you pick:
 
-| Format | Contents |
+Open **Results** on a form and go to **Export**.
+
+| Export | What it is for |
 |---|---|
-| **CSV** | One row per submission; repeat groups in separate sheets |
-| **GeoJSON** | GPS points, traces, and routes as a FeatureCollection |
-| **GPX** | Route/trace fields as a GPX track file (opens in QGIS, OsmAnd, etc.) |
-| **Media files** | ZIP archive of all uploaded files with an index CSV |
-| **Full package** | ZIP with all of the above combined |
+| **Research package** | Your own analysis: tables, codebook, scripts for R and Python, corrections, photos |
+| **Package to publish** | A journal or repository: the same, without personal questions, photos or rejected records, and with rounded positions |
+| CSV | A quick look in a spreadsheet, with the question texts as column names |
+| GeoJSON, GPX | Maps, QGIS and GPS tools |
+| Photos and files | A ZIP with an index |
 
-You can also filter by date range before exporting.
+Both dates of a range are included.
 
 ---
 
 ## Environment Variables
 
+
 | Variable | Required | Description |
 |---|:---:|---|
-| `DB_PASSWORD` | Yes | PostgreSQL password for the `questbee` user |
-| `SECRET_KEY` | Yes | JWT signing secret (32+ random hex chars) |
-| `ADMIN_EMAIL` | Yes | Email for the auto-created admin account |
-| `ADMIN_PASSWORD` | Yes | Initial password (must be changed on first login) |
-| `ALLOWED_ORIGINS` | Yes | Comma-separated CORS origins for the web dashboard |
-| `NEXT_PUBLIC_API_URL` | Yes | API URL as seen from the browser |
-| `MAX_UPLOAD_MB` | No | Max media file upload size in MB (default: 20) |
-| `SYNC_BATCH_SIZE` | No | Max submissions per bulk sync request (default: 100) |
+| `DB_PASSWORD` | Yes | Password of the database |
+| `SECRET_KEY` | Yes | Signs the sessions. 32 or more random characters |
+| `ADMIN_EMAIL` | Yes | Email of the first account |
+| `ADMIN_PASSWORD` | Yes | Its first password. You change it when you sign in |
+| `ALLOWED_ORIGINS` | No | Address of the dashboard, when it has its own domain |
+| `MAX_UPLOAD_MB` | No | Largest photo or file accepted (default: 50) |
+| `NEXT_PUBLIC_API_URL` | No | Only if the API has an address of its own |
 
 ---
 
@@ -200,6 +227,7 @@ docker compose down -v
 
 - [CLI Reference](cli-reference.md) — Start, stop, update, and monitor without Docker commands
 - [Deployment Guide](deployment.md) — Production setup with HTTPS and backups
+- [From records to a dataset](research-data.md) — Check, correct and publish
 - [Mobile App Guide](mobile-app.md) — Full field worker reference
 - [Architecture](architecture.md) — System design overview
 - [API Reference](api-reference.md) — Headless API and IoT ingestion

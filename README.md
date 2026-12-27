@@ -9,12 +9,16 @@ Static landing page and documentation for the Questbee project.
 ```
 web-page/
 ├── index.html          # Landing page
+├── pricing.html        # Services and prices
+├── examples.html       # Example forms
+├── articles/           # Longer reads, in English and Spanish
 ├── styles.css          # Site styles
 ├── images/             # Logo and icons
 └── docs/               # HTML documentation
     ├── index.html          # Docs hub
     ├── docs.css            # Shared docs styles
     ├── getting-started.html
+    ├── research-data.html
     ├── deployment.html
     ├── mobile-app.html
     ├── architecture.html

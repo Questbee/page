@@ -28,6 +28,7 @@
       <div class="docs-sidebar-section">Guides</div>
       <a href="prerequisites.html" class="docs-sidebar-link">Prerequisites</a>
       <a href="getting-started.html" class="docs-sidebar-link active">Getting Started</a>
+      <a href="research-data.html" class="docs-sidebar-link">Records to dataset</a>
       <a href="cli-reference.html" class="docs-sidebar-link">CLI Reference</a>
       <a href="deployment.html" class="docs-sidebar-link">Deployment</a>
       <a href="mobile-app.html" class="docs-sidebar-link">Mobile App</a>
@@ -94,39 +95,73 @@ cd community</code></pre>
         <h2 id="first-steps">First Steps in the Dashboard</h2>
 
         <h3>Create a Project</h3>
-        <p>Forms are organized inside Projects. A project maps to one program or initiative.</p>
-        <ol>
-          <li>Go to <strong>Dashboard</strong> → click <strong>New Project</strong></li>
-          <li>Enter a name (e.g. "2026 Household Survey")</li>
-          <li>Click <strong>Create</strong></li>
-        </ol>
+<p>A project holds one study.</p>
+<ol>
+<li>Go to <strong>Forms</strong> and click <strong>New Project</strong></li>
+<li>Enter a name, for example "Upper river water watch"</li>
+<li>Open <strong>Studies</strong> to add the title, summary, methods, authors, ethics approval and licence. You can do this later, but it goes into every dataset you export</li>
+</ol>
 
         <h3>Create and Build a Form</h3>
-        <ol>
-          <li>Inside the project, click <strong>New Form</strong></li>
-          <li>Give it a name and optional description</li>
-          <li>Click <strong>Create</strong> — you land in the form builder</li>
-          <li>Add fields from the left panel</li>
-          <li>Configure each field: label, required, hint, conditional logic</li>
-          <li>Click <strong>Publish</strong> when the form is ready</li>
-        </ol>
-
-        <p><strong>Available field types:</strong></p>
-        <table>
-          <thead><tr><th>Category</th><th>Fields</th></tr></thead>
-          <tbody>
-            <tr><td>Text</td><td>Short text, Long text, Number, Email, Phone</td></tr>
-            <tr><td>Date / Time</td><td>Date, Time, Date + Time</td></tr>
-            <tr><td>Choice</td><td>Single choice, Multiple choice, Single choice with write-in</td></tr>
-            <tr><td>Location</td><td>GPS point (geopoint), GPS trace (geotrace)</td></tr>
-            <tr><td>Media</td><td>Photo, Audio recording, Signature, File attachment</td></tr>
-            <tr><td>Scan</td><td>Barcode / QR code</td></tr>
-            <tr><td>Logic</td><td>Calculated value, Hidden field</td></tr>
-            <tr><td>Layout</td><td>Note, Divider, Field group, Repeating group</td></tr>
-          </tbody>
-        </table>
-
-        <blockquote><p><strong>Versioning:</strong> Once published, a form version is locked. Any edit creates a new draft. Existing submissions always reference the version they were collected against.</p></blockquote>
+<p>Click <strong>New form</strong>. You can start in three ways:</p>
+<ul>
+<li><strong>From a template</strong>: species counts, vegetation plots, water quality, soil, households, interviews, finds, outcrops, sightings or litter</li>
+<li><strong>From a file</strong>: an XLSForm from KoboToolbox or ODK, or a Questbee JSON file. You see a list of anything that could not be carried over before saving</li>
+<li><strong>From scratch</strong></li>
+</ul>
+<p>In the builder, add questions from the left and set them up on the right:</p>
+<ul>
+<li><strong>Lowest, highest and unit</strong> stop impossible values while the person is still there</li>
+<li><strong>Show when</strong> asks a question only if it applies, for example <code>consent = 'yes'</code></li>
+<li><strong>Personal data</strong> marks answers that must never leave your team. They stay out of packages made to publish</li>
+<li>The <strong>Languages</strong> tab adds translations. People choose theirs when they fill in the form</li>
+</ul>
+<p>Click <strong>Try it</strong> to fill in the form without saving anything, then <strong>Publish</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text and numbers</td>
+<td>Text, long text, number, email, phone</td>
+</tr>
+<tr>
+<td>Date and time</td>
+<td>Date, time, date and time, timestamp</td>
+</tr>
+<tr>
+<td>Choices</td>
+<td>One, several, one with "other"</td>
+</tr>
+<tr>
+<td>Places</td>
+<td>GPS point, GPS trace, route</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Photo, audio, signature, file</td>
+</tr>
+<tr>
+<td>Scanning</td>
+<td>Barcode or QR code</td>
+</tr>
+<tr>
+<td>Worked out</td>
+<td>Calculated, hidden</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td>Note, divider, group, repeating group</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Each published version is kept. Editing a published form starts a new draft, and exports put every version together.</p>
+</blockquote>
 
         <hr>
 
@@ -135,8 +170,8 @@ cd community</code></pre>
 
         <h3>Generate a Pairing Code</h3>
         <ol>
-          <li>In the dashboard go to <strong>Settings</strong></li>
-          <li>Under <strong>Mobile Pairing</strong>, click <strong>Generate QR Code</strong></li>
+          <li>In the dashboard open <strong>Mobile App</strong></li>
+          <li>Click <strong>Generate QR Code</strong></li>
         </ol>
 
         <h3>Connect the App</h3>
@@ -159,49 +194,115 @@ cd community</code></pre>
           <li>When the device reconnects, pending submissions upload automatically</li>
         </ol>
 
-        <h3>Via Web (Online Only)</h3>
-        <p>Web submission from the dashboard is available for managers testing forms or entering data manually.</p>
+        <h3>In the browser</h3>
+<p>Open <strong>Forms</strong> and click <strong>Fill in</strong>. It has every question type, so a computer is enough to copy paper forms.</p>
 
         <hr>
 
-        <h2 id="viewing-submissions">Viewing Submissions</h2>
-        <ol>
-          <li>Go to <strong>Submissions</strong> in the sidebar</li>
-          <li>Filter by form using the dropdown</li>
-          <li>Click any row to see full submission details, including media files</li>
-        </ol>
+        <h2 id="public">Inviting the public</h2>
+<p>Anyone can answer from a link or a QR code, with no app and no account.</p>
+<ol>
+<li>Publish the form</li>
+<li>In <strong>Studies</strong>, open the study and click <strong>Public link</strong> beside the form</li>
+<li>Write the consent text. People must agree before they see the questions</li>
+<li>Open the link, and share it or print the QR code</li>
+</ol>
+<p>To reach people outside your network, the server needs a web address with HTTPS. Phone browsers only share their position on secure pages. See the <a href="deployment.html">deployment guide</a>.</p>
+<p>The study can also have its own <strong>public page</strong>, with its summary, authors, number of records and open forms. It never shows the answers.</p>
+<hr>
+
+        <h2 id="viewing-submissions">Checking what came in</h2>
+<ul>
+<li><strong>Submissions</strong> lists every record. Filter by form or status, and click one to read it, correct it or approve it</li>
+<li><strong>Results</strong>, on each form, shows a chart per question, a map, and the records worth checking</li>
+</ul>
+<p>The guide <a href="research-data.html">From records to a dataset</a> goes through it step by step.</p>
 
         <hr>
 
         <h2 id="exporting-data">Exporting Data</h2>
-        <p>Click <strong>Export</strong> on the Submissions page to download your data:</p>
-        <table>
-          <thead><tr><th>Format</th><th>Contents</th></tr></thead>
-          <tbody>
-            <tr><td><strong>CSV</strong></td><td>One row per submission; repeat groups in separate files</td></tr>
-            <tr><td><strong>GeoJSON</strong></td><td>GPS points, traces, and routes as a FeatureCollection</td></tr>
-            <tr><td><strong>GPX</strong></td><td>Route/trace fields as a GPX track (opens in QGIS, OsmAnd, etc.)</td></tr>
-            <tr><td><strong>Media files</strong></td><td>ZIP archive of all uploaded files with an index CSV</td></tr>
-            <tr><td><strong>Full package</strong></td><td>ZIP with all of the above combined</td></tr>
-          </tbody>
-        </table>
+<p>Open <strong>Results</strong> on a form and go to <strong>Export</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Research package</strong></td>
+<td>Your own analysis: tables, codebook, scripts for R and Python, corrections, photos</td>
+</tr>
+<tr>
+<td><strong>Package to publish</strong></td>
+<td>A journal or repository: the same, without personal questions, photos or rejected records, and with rounded positions</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>A quick look in a spreadsheet, with the question texts as column names</td>
+</tr>
+<tr>
+<td>GeoJSON, GPX</td>
+<td>Maps, QGIS and GPS tools</td>
+</tr>
+<tr>
+<td>Photos and files</td>
+<td>A ZIP with an index</td>
+</tr>
+</tbody>
+</table>
+<p>Both dates of a range are included.</p>
 
         <hr>
 
         <h2 id="environment-variables">Environment Variables</h2>
-        <table>
-          <thead><tr><th>Variable</th><th>Required</th><th>Description</th></tr></thead>
-          <tbody>
-            <tr><td><code>DB_PASSWORD</code></td><td>Yes</td><td>PostgreSQL password for the <code>questbee</code> user</td></tr>
-            <tr><td><code>SECRET_KEY</code></td><td>Yes</td><td>JWT signing secret (32+ random hex chars)</td></tr>
-            <tr><td><code>ADMIN_EMAIL</code></td><td>Yes</td><td>Email for the auto-created admin account</td></tr>
-            <tr><td><code>ADMIN_PASSWORD</code></td><td>Yes</td><td>Initial password (must be changed on first login)</td></tr>
-            <tr><td><code>ALLOWED_ORIGINS</code></td><td>Yes</td><td>Comma-separated CORS origins for the dashboard</td></tr>
-            <tr><td><code>NEXT_PUBLIC_API_URL</code></td><td>Yes</td><td>API URL as seen from the browser</td></tr>
-            <tr><td><code>MAX_UPLOAD_MB</code></td><td>No</td><td>Max media file upload size in MB (default: 20)</td></tr>
-            <tr><td><code>SYNC_BATCH_SIZE</code></td><td>No</td><td>Max submissions per bulk sync request (default: 100)</td></tr>
-          </tbody>
-        </table>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th style="text-align: center;">Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DB_PASSWORD</code></td>
+<td style="text-align: center;">Yes</td>
+<td>Password of the database</td>
+</tr>
+<tr>
+<td><code>SECRET_KEY</code></td>
+<td style="text-align: center;">Yes</td>
+<td>Signs the sessions. 32 or more random characters</td>
+</tr>
+<tr>
+<td><code>ADMIN_EMAIL</code></td>
+<td style="text-align: center;">Yes</td>
+<td>Email of the first account</td>
+</tr>
+<tr>
+<td><code>ADMIN_PASSWORD</code></td>
+<td style="text-align: center;">Yes</td>
+<td>Its first password. You change it when you sign in</td>
+</tr>
+<tr>
+<td><code>ALLOWED_ORIGINS</code></td>
+<td style="text-align: center;">No</td>
+<td>Address of the dashboard, when it has its own domain</td>
+</tr>
+<tr>
+<td><code>MAX_UPLOAD_MB</code></td>
+<td style="text-align: center;">No</td>
+<td>Largest photo or file accepted (default: 50)</td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_API_URL</code></td>
+<td style="text-align: center;">No</td>
+<td>Only if the API has an address of its own</td>
+</tr>
+</tbody>
+</table>
 
         <hr>
 
@@ -232,6 +333,7 @@ docker compose restart db   # restart database if needed</code></pre>
         <ul>
           <li><a href="cli-reference.html">CLI Reference</a> — Start, stop, update, and monitor without Docker commands</li>
           <li><a href="deployment.html">Deployment Guide</a> — Production setup with HTTPS and backups</li>
+          <li><a href="research-data.html">From records to a dataset</a> — Check, correct and publish</li>
           <li><a href="mobile-app.html">Mobile App Guide</a> — Full field worker reference</li>
           <li><a href="architecture.html">Architecture</a> — System design overview</li>
           <li><a href="api-reference.html">API Reference</a> — Headless API and IoT ingestion</li>

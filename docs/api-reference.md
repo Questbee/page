@@ -28,7 +28,7 @@ Access tokens expire after 15 minutes. Use `POST /auth/refresh` with the refresh
 
 ### API Keys (Headless / IoT)
 
-API keys are created in the dashboard under **Settings → API Keys**. Pass the key in every request:
+API keys are created in the dashboard under **API Keys**. Pass the key in every request:
 
 ```
 X-API-Key: <your_key>
@@ -38,7 +38,7 @@ X-API-Key: <your_key>
 
 ### Device Token (Mobile App)
 
-The mobile app receives a device token during QR-code pairing. It is used as a Bearer token and managed automatically by the app.
+The mobile app receives a device token during QR-code pairing. The app sends it in the `X-Device-Token` header.
 
 ---
 
@@ -136,7 +136,6 @@ GET /forms
 | Parameter | Required | Description |
 |---|---|---|
 | `project_id` | No | Filter by project |
-| `status` | No | `"draft"` or `"published"` |
 
 **Response:**
 ```json
@@ -230,20 +229,45 @@ DELETE /forms/<form_id>/webhooks/<webhook_id>
 
 ---
 
+## Studies, templates and public links
+
+These need a signed-in admin or manager.
+
+| Request | What it does |
+|---|---|
+| `GET` or `PUT /projects/<project_id>/study` | Title, summary, methods, authors with ORCID, ethics, funding, licence, DOI |
+| `PUT /projects/<project_id>/public-page` | Turns the study's page on or off: `{ "on": true }` |
+| `PUT /forms/<form_id>/public` | Opens or closes the public link: `{ "open": true, "consent": "...", "thanks": "..." }` |
+| `GET /templates`, `GET /templates/<key>` | The built-in templates |
+| `POST /xlsform/import` | Reads an XLSForm (`file`) and returns `schema` and `report`. Saves nothing |
+| `GET /forms/<form_id>/xlsform` | The form as XLSForm |
+
+Anyone can use these, with no account. They never return answers.
+
+| Request | What it does |
+|---|---|
+| `GET /public/forms/<token>` | An open form, with its consent text |
+| `POST /public/forms/<token>/submit` | Sends answers. Limited to 60 a minute from one address |
+| `GET /public/studies/<slug>` | The study's page |
+
+---
+
 ## Submissions
 
 ### List Submissions
-```
-GET /submissions
+
+```http
+GET /submissions/
 ```
 
 | Parameter | Required | Description |
 |---|---|---|
 | `form_id` | No | Filter by form |
-| `start_date` | No | ISO 8601 — inclusive lower bound on `collected_at` |
-| `end_date` | No | ISO 8601 — inclusive upper bound |
-| `skip` | No | Pagination offset |
-| `limit` | No | Page size (default: 50) |
+| `status` | No | `new`, `approved`, `flagged` or `rejected` |
+| `page` | No | Starts at 1 |
+| `per_page` | No | Records per page (default: 50) |
+
+Field workers get only their own records.
 
 ---
 
@@ -256,29 +280,42 @@ Returns full submission data including the list of attached media files.
 ---
 
 ### Submit (Single)
+
+```http
+POST /submissions/
 ```
-POST /submissions
-```
-**Request:**
+
 ```json
 {
-  "form_id": "uuid",
   "form_version_id": "uuid",
-  "local_uuid": "device-generated-uuid",
-  "data": { "full_name": "Maria Lopez", "gps": { "latitude": -0.2295, "longitude": -78.5243 } },
-  "device_id": "uuid",
-  "collected_at": "2026-03-17T14:35:00Z"
+  "local_uuid": "made-by-your-device",
+  "data_json": { "site": "R-07", "position": { "latitude": -0.2295, "longitude": -78.5243 } },
+  "started_at": "2026-12-20T14:31:00Z",
+  "collected_at": "2026-12-20T14:35:00Z"
 }
 ```
-`local_uuid` ensures idempotency — resubmitting the same UUID is silently ignored.
+
+Sending the same `local_uuid` again does not make a second record.
 
 ---
 
 ### Bulk Sync (Mobile)
-```
+
+```http
 POST /submissions/bulk
 ```
-Accepts an array of submissions in one request. Each is processed independently; duplicates are skipped. Used by the mobile sync engine.
+
+Sends many records at once, as `{ "submissions": [...] }`. Needs the `X-Device-Token` header of a paired phone. Each record is handled on its own, and the reply lists what was `accepted`, `ignored` (already there) and in `errors`.
+
+---
+
+## Review and corrections
+
+| Request | What it does |
+|---|---|
+| `POST /submissions/review` | `{ "ids": ["..."], "status": "approved", "note": "..." }`. Returns the previous status of each |
+| `PATCH /submissions/<submission_id>/answers` | `{ "field_id": "ph", "value": 7.4, "reason": "Misread meter" }`. The old value is kept, and calculations are redone |
+| `GET /forms/<form_id>/results` | A summary of each question, points for a map and records worth checking |
 
 ---
 
@@ -291,6 +328,18 @@ All export endpoints accept the following query parameters:
 | `form_id` | Yes | Form to export |
 | `from` | No | ISO 8601 date — start of range |
 | `to` | No | ISO 8601 date — end of range |
+
+### Research package
+```
+GET /submissions/export/research
+```
+Tables, codebook, scripts and metadata in one ZIP. See [From records to a dataset](research-data.md).
+
+| Parameter | Description |
+|---|---|
+| `share` | `true` prepares it to publish: no personal questions, photos or rejected records, and rounded positions |
+| `places` | Decimals kept in shared positions, 0 to 4 (default: 2, about 1 km) |
+| `media` | `false` leaves the photos out |
 
 ### Export CSV
 ```
@@ -338,21 +387,24 @@ Returns a single ZIP combining all of the above: CSV files, GeoJSON, GPX, and th
 ## Media
 
 ### Upload Media File
-```
+
+```http
 POST /media/upload
 ```
-`Content-Type: multipart/form-data`
+
+Sent as `multipart/form-data` by a paired phone, with its `X-Device-Token`. To attach a file from a signed-in session, use `POST /media/attach` with the same fields.
 
 | Field | Description |
 |---|---|
-| `file` | The file to upload |
-| `submission_local_uuid` | The local UUID of the associated submission |
-| `field_id` | The form field ID this file belongs to |
+| `file` | The file |
+| `submission_id` | The id the server gave to the record |
+| `field_name` | The id of the question |
 
-**Response:**
 ```json
-{ "media_file_id": "uuid", "filename": "photo.jpg", "size_bytes": 204800 }
+{ "id": "uuid", "storage_path": "...", "mime_type": "image/jpeg", "size_bytes": 204800 }
 ```
+
+Sending the same file again returns the one already there.
 
 ### Get Media File
 ```
@@ -366,7 +418,7 @@ Returns the file with appropriate `Content-Type`. Requires authentication.
 
 The headless API is the external integration surface for automated data collection. It uses API key authentication and is intentionally scoped to **read structure + submit data** — form and project management is only available through the web dashboard.
 
-All four endpoints accept the same header:
+All of them accept the same header:
 ```
 X-API-Key: <your_key>
 ```
@@ -488,23 +540,42 @@ print(response.json())  # {"status": "accepted", "id": "..."}
 
 ---
 
+## Reading answers from R or Python
+
+```http
+GET /headless/forms/<form_id>/records.csv
+```
+
+One row per record, with question ids as column names, and rejected records left out. The key needs the `data:read` scope.
+
+```python
+import io, pandas as pd, requests
+
+r = requests.get(
+    "https://your-server/api/v1/headless/forms/FORM_ID/records.csv",
+    headers={"X-API-Key": "your_key_here"},
+)
+r.raise_for_status()
+records = pd.read_csv(io.StringIO(r.text))
+```
+
+> A key that reads answers opens all of them, personal ones included. Keep it out of scripts you share.
+
+---
+
 ## API Keys
 
 ### Create API Key
+
+```http
+POST /api-keys/
 ```
-POST /api-keys
-```
-**Request:**
+
 ```json
-{
-  "name": "Sensor Lab 3"
-}
+{ "scopes": ["headless:submit"] }
 ```
-**Response:**
-```json
-{ "id": "uuid", "key": "qb_...", "scopes": [], "created_at": "2026-03-22T10:00:00Z" }
-```
-> The key is shown only once. Store it now.
+
+`headless:submit` lets the key send records and `data:read` lets it read them. The reply has the key itself, which is shown only once.
 
 ### List API Keys
 ```

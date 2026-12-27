@@ -25,6 +25,7 @@
       <div class="docs-sidebar-section">Guides</div>
       <a href="prerequisites.html" class="docs-sidebar-link">Prerequisites</a>
       <a href="getting-started.html" class="docs-sidebar-link">Getting Started</a>
+      <a href="research-data.html" class="docs-sidebar-link">Records to dataset</a>
       <a href="cli-reference.html" class="docs-sidebar-link">CLI Reference</a>
       <a href="deployment.html" class="docs-sidebar-link">Deployment</a>
       <a href="mobile-app.html" class="docs-sidebar-link active">Mobile App</a>
@@ -37,13 +38,12 @@
         <h1>Mobile App Guide</h1>
 
         <h2 id="overview">Overview</h2>
-        <p>The Questbee mobile app is an offline-first data collection tool for field workers. It runs on Android and iOS, works with no internet connection, and automatically syncs collected data to your Questbee server when back online.</p>
-        <p>Download and install the app for your platform:</p>
-        <ul>
-          <li><strong>Android:</strong> <a href="https://github.com/Questbee/app/releases" target="_blank" rel="noopener">Download APK from GitHub Releases</a></li>
-          <li><strong>iOS:</strong> Available on paid plans — <a href="mailto:warionv@gmail.com">contact us</a></li>
-        </ul>
-        <p>White-label compilation (your organization's name, logo, and colors) is available on <strong>Professional and above</strong>.</p>
+<p>The Questbee app is for Android. It works with no signal and sends records to your server when it can.</p>
+<p><a href="https://github.com/Questbee/app/releases">Download it from GitHub</a>.</p>
+<p><strong>iPhones:</strong> share the form as a <a href="getting-started.html#public">public link</a>. It works in the browser, but needs a connection to open. An iPhone app can be built <a href="https://questbee.github.io/page/pricing.html">as part of a project</a>.</p>
+<blockquote>
+<p>This page describes version 2.0 of the app. With an older version, unfinished forms are not kept and a record that fails three times stops being sent.</p>
+</blockquote>
 
         <hr>
 
@@ -57,9 +57,6 @@
           <li>Open <strong>Questbee</strong> from the app drawer</li>
         </ol>
 
-        <h3>iOS</h3>
-        <p>A compiled standalone iOS app is available on paid plans. <a href="mailto:warionv@gmail.com">Contact us</a> to discuss your requirements.</p>
-
         <hr>
 
         <h2 id="pairing">Pairing with Your Server</h2>
@@ -68,8 +65,8 @@
         <h3>Step 1 — Generate a Pairing QR Code (Dashboard)</h3>
         <ol>
           <li>Log into the Questbee web dashboard</li>
-          <li>Go to <strong>Settings</strong></li>
-          <li>Under <strong>Mobile Pairing</strong>, click <strong>Generate QR Code</strong></li>
+          <li>Open <strong>Mobile App</strong></li>
+          <li>Click <strong>Generate QR Code</strong></li>
           <li>A QR code appears — it is valid for a short time (shown on screen)</li>
         </ol>
         <blockquote><strong>Important:</strong> Each QR code is single-use. If pairing fails or you need to pair again after unpairing, cancel the existing QR and generate a new one before scanning.</blockquote>
@@ -85,7 +82,7 @@
         <hr>
 
         <h2 id="managing-devices">Managing Connected Devices</h2>
-        <p>Administrators and managers can see all paired devices in the dashboard under <strong>Settings → Connected Devices</strong>. Each entry shows the device label, the user it is linked to, and the last sync time.</p>
+        <p>Administrators and managers can see all paired devices in the dashboard under <strong>Mobile App</strong>. Each entry shows the device label, the user it is linked to, and the last sync time.</p>
         <p>To disconnect a device, click <strong>Revoke</strong> next to it. The device will no longer be able to sync until re-paired.</p>
 
         <hr>
@@ -93,12 +90,12 @@
         <h2 id="collecting-data">Collecting Data</h2>
 
         <h3>Start a Submission</h3>
-        <ol>
-          <li>Open the <strong>Forms</strong> tab</li>
-          <li>Tap the form you want to fill out</li>
-          <li>Fill in each field — swipe or tap <strong>Next</strong> to advance</li>
-          <li>Tap <strong>Submit</strong> when complete</li>
-        </ol>
+<ol>
+<li>Open the <strong>Forms</strong> tab and tap a form</li>
+<li>Fill it in. If the form has several languages, choose yours at the top</li>
+<li>Tap <strong>Submit</strong></li>
+</ol>
+<p>You can leave at any moment. The app keeps what you wrote, photos included, and offers to continue when you open the form again.</p>
 
         <h3>Field Types</h3>
         <table>
@@ -125,7 +122,7 @@
         <p>Some questions only appear based on your previous answers. The form shows only what is relevant to your responses.</p>
 
         <h3>Required Fields</h3>
-        <p>Fields marked with <code>*</code> must be answered before you can submit. If you tap Submit with missing required fields, the form scrolls to the first unanswered required field.</p>
+<p>Questions with <code>*</code> need an answer. If something is missing or outside its limits, the app says so beside the question and takes you to the first one.</p>
 
         <hr>
 
@@ -158,7 +155,16 @@
         <p>Media files may take longer to upload than form data on slow connections. The app continues uploading in the background.</p>
 
         <h3>Reliability</h3>
-        <p>Each submission is sent with a unique device-generated ID. If the connection drops mid-sync, the app retries automatically. The server ignores duplicate submissions — you will never get duplicate records even if the same submission is sent twice.</p>
+<ul>
+<li>A record stays on the phone until the server confirms it, however many tries that takes</li>
+<li>Each photo is confirmed on its own, so a lost connection never drops part of a record</li>
+<li>Sending something twice never makes a duplicate</li>
+<li>If the server does not accept a record, it shows as <strong>Not accepted</strong> with the reason. It is kept, and tried again</li>
+<li>Photos are kept in the app's own storage, where the phone will not clear them to make space</li>
+</ul>
+<blockquote>
+<p>Uninstalling the app or clearing its data deletes what has not been sent. Check that nothing is pending first.</p>
+</blockquote>
 
         <hr>
 
