@@ -11,7 +11,13 @@ The Questbee app is for Android. It works with no signal and sends records to yo
 
 **iPhones:** share the form as a [public link](getting-started.md#public). It works in the browser, but needs a connection to open. An iPhone app can be built [as part of a project](https://questbee.github.io/page/pricing.html).
 
-> This page describes version 2.0 of the app. With an older version, unfinished forms are not kept and a record that fails three times stops being sent.
+> This page describes version 2.0 of the app. Version 1.0 works with the current server, but has these limits. Try each form on a phone before going to the field:
+>
+> - Unfinished forms are not kept, and a record that fails three times stops being sent.
+> - A single choice with "Other" is not shown. If it is required, the form can't be sent.
+> - Rules with `not(...)`, functions, dates, two questions compared, or accented ids can hide or show the wrong question.
+> - Calculations with functions such as `round(...)` come out empty, and a missing number counts as zero.
+> - Photos, audio and files inside a group or repeat stay on the phone.
 
 ---
 

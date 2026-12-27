@@ -42,7 +42,14 @@
 <p><a href="https://github.com/Questbee/app/releases">Download it from GitHub</a>.</p>
 <p><strong>iPhones:</strong> share the form as a <a href="getting-started.html#public">public link</a>. It works in the browser, but needs a connection to open. An iPhone app can be built <a href="https://questbee.github.io/page/pricing.html">as part of a project</a>.</p>
 <blockquote>
-<p>This page describes version 2.0 of the app. With an older version, unfinished forms are not kept and a record that fails three times stops being sent.</p>
+<p>This page describes version 2.0 of the app. Version 1.0 works with the current server, but has these limits. Try each form on a phone before going to the field:</p>
+<ul>
+<li>Unfinished forms are not kept, and a record that fails three times stops being sent.</li>
+<li>A single choice with "Other" is not shown. If it is required, the form can't be sent.</li>
+<li>Rules with <code>not(...)</code>, functions, dates, two questions compared, or accented ids can hide or show the wrong question.</li>
+<li>Calculations with functions such as <code>round(...)</code> come out empty, and a missing number counts as zero.</li>
+<li>Photos, audio and files inside a group or repeat stay on the phone.</li>
+</ul>
 </blockquote>
 
         <hr>
