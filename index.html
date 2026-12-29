@@ -176,6 +176,7 @@ cd community
       </ol></div>
     </div>
     <p class="os-note">It asks for an email and a password, then prints the address to open: <b>http://localhost:3000</b>. It runs on any computer that runs Docker Desktop, Intel and Apple Silicon Macs included.</p>
+    <p class="os-note"><b>After that, on Windows:</b> open the folder, click its address bar, type <code>cmd</code> and press Enter. In the window that opens, type <code>questbee start</code> (it prints the address to open), <code>questbee stop</code> or <code>questbee update</code>. After restarting the computer, just open Docker Desktop: the server comes back by itself, unless you had stopped it.</p>
     <script>document.querySelectorAll('.os-cmd button').forEach(b=>b.addEventListener('click',()=>navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>{const t=b.textContent;b.textContent=b.dataset.copied;setTimeout(()=>b.textContent=t,1600)})))</script>
         </div>
     </section>

@@ -46,6 +46,8 @@ The wizard handles everything in one step:
 
 > **Python and Git are optional.** Without Python, the installer gets its own private copy. Without Git, `questbee update` downloads the new version by itself. On Windows, type `questbee` where this guide says `./questbee`.
 
+**After that, on Windows:** open the folder, click its address bar, type `cmd` and press Enter. In the window that opens, type `questbee start` (it prints the address to open), `questbee stop` or `questbee update`. After restarting the computer, just open Docker Desktop: the server comes back by itself, unless you had stopped it.
+
 ### 3. First Login
 
 1. Open **http://localhost:3000**
