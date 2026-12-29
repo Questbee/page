@@ -43,23 +43,50 @@
         <h2 id="prerequisites">Prerequisites</h2>
         <ul>
           <li><a href="prerequisites.html">Docker and Docker Compose v2</a> installed</li>
-          <li><a href="prerequisites.html">Git</a> (to clone the repository)</li>
-          <li><a href="prerequisites.html#verify">Python 3</a> (required to run the <code>questbee</code> CLI)</li>
-          <li>At least 2 CPU cores, 4 GB RAM, 50 GB disk</li>
-          <li>Basic command-line familiarity</li>
-        </ul>
+                    <li>At least 2 CPU cores, 4 GB RAM, 50 GB disk</li>
+                  </ul>
         <p>Never installed these before? See the <a href="prerequisites.html">Prerequisites guide</a> for step-by-step instructions for Windows, macOS, and Linux.</p>
 
         <hr>
 
         <h2 id="quick-start">Quick Start</h2>
 
-        <h3>1. Clone the Repository</h3>
-        <pre><code class="language-bash">git clone https://github.com/Questbee/community.git
-cd community</code></pre>
+        <h3>1. Install</h3>
+    <!-- install steps per system -->
+    <style>
+.os-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.1rem;margin-top:2.2rem;text-align:left}
+.os-card{min-width:0;background:#fff;color:#1f2430;border:1px solid #e2e8f0;border-radius:14px;padding:1.35rem 1.4rem;font-size:.92rem;line-height:1.55}
+.os-card h3{font-size:1.1rem;font-weight:700;margin:0 0 .8rem;color:#1f2430}
+.os-card ol{margin:0;padding-left:1.25rem;list-style:decimal}.os-card li{margin:0 0 .65rem;padding-left:.15rem;color:#1f2430}
+.os-card a:not(.os-dl){color:#b45309;text-decoration:underline}
+.os-grid a.os-dl{display:inline-block;background:#b45309;color:#fff;font-weight:700;padding:.55rem 1rem;border-radius:9px;text-decoration:none}
+.os-grid a.os-dl:hover{filter:brightness(1.08)}
+.os-cmd{display:block;position:relative;margin:.55rem 0 0;background:#0D1117;border-radius:9px;padding:.75rem .85rem 2.7rem}
+.os-cmd code{display:block;background:none;border:0;padding:0;color:#E6EDF3;font:.78rem/1.6 'JetBrains Mono','Geist Mono',ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.os-cmd button{position:absolute;right:.5rem;bottom:.5rem;min-height:32px;background:#30363D;color:#fff;border:0;border-radius:7px;padding:.3rem .8rem;font:600 .78rem system-ui,sans-serif;cursor:pointer}
+.os-cmd button:hover{background:#484F58}
+.os-note{margin-top:1.1rem;font-size:.9rem;line-height:1.6;color:inherit;max-width:78ch}
+</style>
+    <div class="os-grid">
+      <div class="os-card"><h3>Windows</h3><ol>
+        <li>Install <a href='https://www.docker.com/products/docker-desktop/'>Docker Desktop</a> and open it once.</li>
+        <li><a class='os-dl' href='https://github.com/Questbee/community/archive/refs/heads/main.zip'>Download for Windows</a></li>
+        <li>Right-click the file, choose <b>Extract All</b>, and put the folder where it can stay.</li>
+        <li>In the folder, double-click <b>install.bat</b> and answer its questions. If Windows says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>.</li>
+      </ol></div>
+      <div class="os-card"><h3>Mac</h3><ol>
+        <li>Install <a href='https://www.docker.com/products/docker-desktop/'>Docker Desktop</a> and open it once.</li>
+        <li>Open <b>Terminal</b> (press ⌘ Space and type its name), paste this and press Return:<span class='os-cmd'><code>curl -fsSL https://github.com/Questbee/community/archive/main.tar.gz | tar xz &amp;&amp; cd community-main &amp;&amp; ./questbee install</code><button type='button' data-copied='Copied'>Copy</button></span></li>
+      </ol></div>
+      <div class="os-card"><h3>Linux</h3><ol>
+        <li>In a terminal (it offers to install Docker):<span class='os-cmd'><code>git clone https://github.com/Questbee/community.git
+cd community
+./questbee install</code><button type='button' data-copied='Copied'>Copy</button></span></li>
+      </ol></div>
+    </div>
+    <script>document.querySelectorAll('.os-cmd button').forEach(b=>b.addEventListener('click',()=>navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>{const t=b.textContent;b.textContent=b.dataset.copied;setTimeout(()=>b.textContent=t,1600)})))</script>
 
-        <h3>2. Run the Setup Wizard</h3>
-        <pre><code class="language-bash">./questbee install</code></pre>
+        <h3>2. Answer the setup questions</h3>
         <p>The wizard handles everything in one step:</p>
         <ol>
           <li>Checks that Docker is installed and running (offers to install it on Linux)</li>
@@ -69,7 +96,7 @@ cd community</code></pre>
           <li>Starts all containers</li>
           <li>Prints the dashboard URL and your login email</li>
         </ol>
-        <blockquote><p><strong>Windows:</strong> run <code>questbee install</code> from Command Prompt, or double-click <code>questbee.bat</code>.</p></blockquote>
+        <blockquote><p><strong>Python and Git are optional.</strong> Without Python, the installer gets its own private copy. Without Git, <code>questbee update</code> downloads the new version by itself. On Windows, type <code>questbee</code> where this guide says <code>./questbee</code>.</p></blockquote>
 
         <h3>3. First Login</h3>
         <ol>

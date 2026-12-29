@@ -5,24 +5,33 @@
 ## Prerequisites
 
 - Docker and Docker Compose v2 installed
-- Git (to clone the repository)
 - At least 2 CPU cores, 4 GB RAM, 50 GB disk
-- Basic command-line familiarity
 
 ---
 
 ## Quick Start
 
-### 1. Clone the Repository
+### 1. Install
+
+**Windows 10 or 11**
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it once.
+2. [Download the ZIP](https://github.com/Questbee/community/archive/refs/heads/main.zip), right-click it, choose **Extract All**, and put the folder where it can stay.
+3. Double-click **install.bat** and answer its questions. If Windows says it protected your PC, click **More info**, then **Run anyway**.
+
+**Mac**
+
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it once. Then in Terminal:
+
+```bash
+curl -fsSL https://github.com/Questbee/community/archive/main.tar.gz | tar xz && cd community-main && ./questbee install
+```
+
+**Linux**
 
 ```bash
 git clone https://github.com/Questbee/community.git
 cd community
-```
-
-### 2. Run the Setup Wizard
-
-```bash
 ./questbee install
 ```
 
@@ -35,7 +44,7 @@ The wizard handles everything in one step:
 5. Starts all containers
 6. Prints the dashboard URL and your login email
 
-> **Windows:** run `questbee install` from Command Prompt, or double-click `questbee.bat`.
+> **Python and Git are optional.** Without Python, the installer gets its own private copy. Without Git, `questbee update` downloads the new version by itself. On Windows, type `questbee` where this guide says `./questbee`.
 
 ### 3. First Login
 
